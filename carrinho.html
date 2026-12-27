@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Revise seu pedido, ajuste quantidades e finalize pelo WhatsApp.">
+  <meta name="theme-color" content="#C45C2C">
+  <title>Carrinho</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a class="nav-link" data-nav href="index.html">Início</a>
+        <a class="nav-link" data-nav href="cardapio.html">Cardápio</a>
+        <a class="nav-link" data-nav href="contato.html">Contato</a>
+      </nav>
+      <div class="header-actions">
+          <a class="cart-btn" href="carrinho.html" aria-label="Ver carrinho">
+            <span class="cart-btn-label">Carrinho</span>
+            <span class="cart-count is-empty" data-cart-count>0</span>
+          </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-inner">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="index.html">Início</a>
+              <span aria-current="page">Carrinho</span>
+            </nav>
+            <p class="eyebrow">Seu pedido</p>
+            <h1 class="page-title">Revise os itens antes de finalizar.</h1>
+            <p class="page-subtitle">Ajuste as quantidades, confira o total e envie o pedido pelo WhatsApp com as informações organizadas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cart-layout">
+
+          <!-- Itens do carrinho -->
+          <div class="cart-panel">
+            <div class="cart-panel-header">
+              <div>
+                <h2 class="cart-panel-title">Itens do pedido</h2>
+                <p class="cart-panel-sub" id="cart-items-count">0 itens</p>
+              </div>
+              <button type="button" class="link-muted link-danger" id="clear-cart-btn">Limpar carrinho</button>
+            </div>
+
+            <div id="cart-items" class="cart-items" aria-live="polite">
+              <!-- Renderizado pelo JavaScript -->
+            </div>
+
+            <div id="cart-empty" class="cart-empty" style="display:none;">
+              <h3>Seu carrinho está vazio</h3>
+              <p>Que tal escolher algo gostoso no cardápio? Seus itens aparecerão aqui.</p>
+              <a class="btn btn-primary" href="cardapio.html">Ver cardápio</a>
+            </div>
+          </div>
+
+          <!-- Resumo e checkout -->
+          <div class="cart-panel">
+            <div class="cart-panel-header">
+              <div>
+                <h2 class="cart-panel-title">Resumo</h2>
+                <p class="cart-panel-sub">Confira os valores antes de enviar.</p>
+              </div>
+            </div>
+
+            <div class="summary-lines">
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <strong id="summary-subtotal">R$ 0,00</strong>
+              </div>
+              <div class="summary-line">
+                <span>Entrega</span>
+                <strong id="summary-delivery">A combinar</strong>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-line total">
+                <span>Total</span>
+                <strong id="summary-total">R$ 0,00</strong>
+              </div>
+            </div>
+
+            <p class="summary-note" id="delivery-note">Taxa de entrega e tempo estimado serão confirmados pelo WhatsApp.</p>
+
+            <h3 class="form-section-title">Seus dados</h3>
+            <form id="checkout-form" novalidate>
+              <div class="form-grid">
+                <div class="field full">
+                  <label class="field-label" for="customer-name">Nome *</label>
+                  <input class="field-input" id="customer-name" name="name" type="text" placeholder="Seu nome" autocomplete="name" required>
+                  <p class="field-error" id="error-name">Informe seu nome para continuar.</p>
+                </div>
+
+                <div class="field full">
+                  <label class="field-label" for="customer-phone">Telefone / WhatsApp <span class="optional">(opcional)</span></label>
+                  <input class="field-input" id="customer-phone" name="phone" type="tel" placeholder="+244 927 023 910" autocomplete="tel" inputmode="tel" maxlength="20">
+                  <p class="field-hint">Inclua o código do país. Ex.: Angola +244 927 023 910 · Brasil +55 11 99999-9999 · EUA +1 415 555 2671</p>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="order-type">Tipo de pedido *</label>
+                  <select class="field-select" id="order-type" name="orderType" required>
+                    <option value="retirada">Retirada no local</option>
+                    <option value="entrega">Entrega</option>
+                  </select>
+                </div>
+
+                <div class="field full" id="address-field" style="display:none;">
+                  <label class="field-label" for="customer-address">Endereço para entrega *</label>
+                  <input class="field-input" id="customer-address" name="address" type="text" placeholder="Rua, número, bairro e complemento" autocomplete="street-address">
+                  <p class="field-error" id="error-address">Informe o endereço para entrega.</p>
+                </div>
+
+                <div class="field full">
+                  <label class="field-label" for="payment-method">Forma de pagamento</label>
+                  <select class="field-select" id="payment-method" name="payment">
+                    <!-- Opções preenchidas pelo JavaScript -->
+                  </select>
+                </div>
+
+                <div class="field full">
+                  <label class="field-label" for="order-notes">Observações <span class="optional">(opcional)</span></label>
+                  <textarea class="field-textarea" id="order-notes" name="notes" placeholder="Ex.: sem cebola, ponto da carne, troco para..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-alert error" id="checkout-alert" role="alert"></div>
+
+              <div class="summary-actions mt-24">
+                <button type="submit" class="btn btn-whatsapp btn-block" id="whatsapp-submit">Enviar pedido pelo WhatsApp</button>
+                <a class="btn btn-outline btn-block" href="cardapio.html">Adicionar mais itens</a>
+              </div>
+              <div class="summary-whatsapp">
+                <span class="summary-whatsapp-label">WhatsApp</span>
+                <a class="summary-whatsapp-number" data-whatsapp-link href="#"><span data-whatsapp-display>+244 927 023 910</span></a>
+              </div>
+              <p class="summary-safe">Ao clicar, o WhatsApp será aberto com a mensagem do seu pedido pronta para envio.</p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-about" data-site-description>Ingredientes selecionados, preparo cuidadoso e uma experiência que faz você querer voltar.</p>
+          <div class="social-links">
+            <a class="social-link" data-instagram-link href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="social-link" data-facebook-link href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="social-link" data-tiktok-link href="#" target="_blank" rel="noopener noreferrer" style="display:none">TikTok</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-title">Navegação</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="cardapio.html">Cardápio</a></li>
+            <li><a href="carrinho.html">Carrinho</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="footer-contact-number" data-whatsapp-link href="#"><span data-whatsapp-display>+244 927 023 910</span></a>
+        </div>
+
+        <div class="footer-hours-wrap" style="display:none">
+          <h3 class="footer-title">Horários</h3>
+          <ul class="footer-hours" id="footer-hours"></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; <span data-year>2026</span> <span data-site-name></span>Todos os direitos reservados.</p>
+        <div class="footer-bottom-links">
+          <a href="cardapio.html">Cardápio</a>
+          <a href="contato.html">Contato</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart-page.js"></script>
+</body>
+</html>
